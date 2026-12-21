@@ -1,26 +1,267 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* CU Studio — tokens follow www.culko.in (src/styles/tokens.css on the site):
+   black surfaces, one red, Inter with a single Playfair italic accent,
+   hairlines pre-composited over black, 8px grid. */
+
+@theme {
+  --color-brand: #d90810;
+  --color-brand-hover: #e5121b;
+  --color-amber: #f59e0b;
+  --color-ok: #1f9d6b;
+
+  --color-page: #000000;
+  --color-panel: #0b0b0b;
+  --color-raised: #111111;
+  --color-well: #161616;
+  --color-hair: #222222;
+  --color-edge: #333333;
+
+  --color-ink: #ffffff;
+  --color-ink-2: #c3c3c3;
+  --color-ink-3: #8a8a8a;
+  --color-ink-4: #5c5c5c;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-mono: var(--font-jet), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-field: 10px;
+  --radius-card: 16px;
+  --radius-panel: 24px;
+
+  --ease-house: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgb(217 8 16 / 0.35);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2a2a transparent;
+}
+
+/* The red, letter-spaced label the site puts above every section heading. */
+.eyebrow {
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--color-brand);
+}
+
+.label {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--color-ink-3);
+}
+
+/* ---- Editor (TipTap) in the studio's writing surface ---- */
+.studio-prose {
+  outline: none;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--color-ink-2);
+}
+.studio-prose > * + * {
+  margin-top: 1em;
+}
+.studio-prose h2 {
+  color: var(--color-ink);
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 600;
+  margin-top: 1.6em;
+  letter-spacing: -0.01em;
+}
+.studio-prose h3 {
+  color: var(--color-ink);
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 1.4em;
+}
+.studio-prose strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.studio-prose a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-brand);
+  text-underline-offset: 4px;
+}
+.studio-prose ul,
+.studio-prose ol {
+  padding-left: 1.2em;
+}
+.studio-prose ul {
+  list-style: none;
+}
+.studio-prose ul li {
+  position: relative;
+}
+.studio-prose ul li::before {
+  content: "";
+  position: absolute;
+  left: -1em;
+  top: 0.72em;
+  width: 5px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--color-brand);
+}
+.studio-prose ol {
+  list-style: decimal;
+}
+.studio-prose ol li::marker {
+  color: var(--color-brand);
+  font-weight: 600;
+}
+.studio-prose blockquote {
+  border-left: 2px solid var(--color-brand);
+  padding-left: 1em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--color-ink);
+}
+.studio-prose img {
+  border-radius: 16px;
+  width: 100%;
+}
+.studio-prose p.is-editor-empty:first-child::before,
+.studio-prose .is-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--color-ink-4);
+}
+.studio-prose mark {
+  background: rgb(245 158 11 / 0.18);
+  color: inherit;
+  border-bottom: 1px solid var(--color-amber);
+  padding: 0 1px;
+}
+
+/* Live site rendering inside previews: the site's own blog body. */
+.site-prose {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #c3c3c3;
+}
+.site-prose > * + * {
+  margin-top: 1em;
+}
+.site-prose h2 {
+  color: #fff;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 600;
+  margin-top: 1.5em;
+}
+.site-prose h3 {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  margin-top: 1.3em;
+}
+.site-prose strong {
+  color: #fff;
+}
+.site-prose a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: #d90810;
+  text-underline-offset: 4px;
+}
+.site-prose ul {
+  list-style: none;
+  padding-left: 1.2em;
+}
+.site-prose ul li {
+  position: relative;
+}
+.site-prose ul li::before {
+  content: "";
+  position: absolute;
+  left: -1em;
+  top: 0.72em;
+  width: 5px;
+  height: 5px;
+  border-radius: 99px;
+  background: #d90810;
+}
+.site-prose ol {
+  list-style: decimal;
+  padding-left: 1.2em;
+}
+.site-prose blockquote {
+  border-left: 2px solid #d90810;
+  padding-left: 1em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 19px;
+  color: #fff;
+}
+.site-prose img {
+  border-radius: 16px;
+  width: 100%;
+}
+.site-prose mark {
+  background: transparent;
+  color: inherit;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.pulse {
+  animation: pulse-dot 1.6s var(--ease-house) infinite;
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* On-page editing: the editor takes the site's article styles. */
+.site-prose-edit .studio-prose {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #c3c3c3;
+}
+.site-prose-edit .studio-prose h2 {
+  font-size: 22px;
+}
+.site-prose-edit .studio-prose blockquote {
+  font-size: 19px;
+}
+.site-prose-edit .studio-prose mark {
+  background: rgb(245 158 11 / 0.18);
 }
